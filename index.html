@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zakład Kamieniarski Kubicki — Nagrobki i kamieniarstwo, Warszawa Powązki</title>
+<meta name="description" content="Rodzinna pracownia kamieniarska na warszawskich Powązkach od 1936 roku. Nagrobki z granitu i marmuru, renowacje pomników, kamieniarstwo budowlane. Tradycja sięgająca XVIII wieku.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --granite:#1f2226;
+    --granite-2:#272b30;
+    --slate:#34383f;
+    --limestone:#eceae4;
+    --marble:#f7f6f2;
+    --stone:#6e6a60;
+    --stone-light:#928d81;
+    --ink:#23262b;
+    --gild:#9c7c3c;
+    --gild-soft:#bfa063;
+    --line:rgba(31,34,38,.14);
+    --line-dark:rgba(255,255,255,.12);
+    --display:'Cinzel',Georgia,'Times New Roman',serif;
+    --body:'EB Garamond',Georgia,serif;
+    --ui:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --maxw:1140px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:var(--body);
+    font-size:19px;
+    line-height:1.65;
+    color:var(--ink);
+    background:var(--limestone);
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{margin:0;font-weight:400;line-height:1.15;}
+  p{margin:0 0 1em;}
+  a{color:inherit;}
+  img{max-width:100%;display:block;}
+
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px;}
+
+  .eyebrow{
+    font-family:var(--ui);
+    font-size:12.5px;
+    font-weight:600;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    color:var(--gild);
+    margin:0 0 18px;
+  }
+  .eyebrow.on-dark{color:var(--gild-soft);}
+
+  /* ---------- header ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(236,234,228,.86);
+    backdrop-filter:saturate(140%) blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex;align-items:center;justify-content:space-between;
+    height:74px;
+  }
+  .brand{
+    font-family:var(--display);
+    font-size:21px;letter-spacing:.16em;font-weight:600;
+    color:var(--ink);text-decoration:none;
+  }
+  .brand span{display:block;font-family:var(--ui);font-size:9.5px;font-weight:600;letter-spacing:.3em;color:var(--stone);margin-top:3px;}
+  .nav-links{display:flex;gap:34px;align-items:center;list-style:none;margin:0;padding:0;}
+  .nav-links a{
+    font-family:var(--ui);font-size:14px;font-weight:500;letter-spacing:.02em;
+    text-decoration:none;color:var(--ink);opacity:.78;transition:opacity .2s;
+  }
+  .nav-links a:hover{opacity:1;}
+  .nav-cta{
+    font-family:var(--ui);font-size:14px;font-weight:600;letter-spacing:.02em;
+    text-decoration:none;color:var(--ink);
+    border:1px solid var(--gild);border-radius:2px;padding:9px 18px;
+    transition:background .2s,color .2s;white-space:nowrap;
+  }
+  .nav-cta:hover{background:var(--gild);color:var(--marble);}
+  .burger{display:none;background:none;border:0;cursor:pointer;padding:8px;}
+  .burger span{display:block;width:24px;height:2px;background:var(--ink);margin:5px 0;transition:.25s;}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;color:var(--limestone);
+    background:
+      radial-gradient(120% 90% at 78% 8%,rgba(191,160,99,.10),transparent 55%),
+      radial-gradient(90% 70% at 12% 100%,rgba(255,255,255,.05),transparent 60%),
+      linear-gradient(160deg,#23272c,#1c1f23 60%,#191c20);
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0;opacity:.5;pointer-events:none;
+    background-image:
+      repeating-linear-gradient(118deg,rgba(255,255,255,.015) 0 2px,transparent 2px 7px),
+      repeating-linear-gradient(42deg,rgba(0,0,0,.05) 0 1px,transparent 1px 6px);
+    mix-blend-mode:overlay;
+  }
+  .hero-inner{position:relative;padding:96px 0 104px;}
+  .hero .eyebrow{margin-bottom:26px;}
+  .inscription{
+    font-family:var(--display);
+    font-weight:600;
+    font-size:clamp(58px,12vw,150px);
+    letter-spacing:.06em;
+    line-height:.96;
+    margin:0;
+    color:#cdb274;
+    text-shadow:
+      0 1px 0 rgba(0,0,0,.55),
+      0 2px 1px rgba(0,0,0,.45),
+      0 -1px 1px rgba(255,255,255,.07);
+  }
+  .hero-sub-name{
+    font-family:var(--ui);font-size:13px;font-weight:600;letter-spacing:.34em;
+    text-transform:uppercase;color:var(--stone-light);margin:0 0 8px;padding-left:4px;
+  }
+  .hero-lede{
+    font-size:22px;max-width:560px;color:#d8d6ce;margin:30px 0 0;line-height:1.55;
+  }
+  .hero-actions{display:flex;flex-wrap:wrap;gap:16px;margin-top:38px;}
+  .btn{
+    font-family:var(--ui);font-size:15px;font-weight:600;letter-spacing:.02em;
+    text-decoration:none;padding:14px 26px;border-radius:2px;
+    display:inline-flex;align-items:center;gap:9px;transition:.2s;
+  }
+  .btn-gild{background:var(--gild);color:#1c1f23;}
+  .btn-gild:hover{background:var(--gild-soft);}
+  .btn-ghost{border:1px solid rgba(255,255,255,.28);color:var(--limestone);}
+  .btn-ghost:hover{border-color:var(--gild-soft);color:#fff;}
+  .hero-locality{
+    font-family:var(--ui);font-size:13.5px;letter-spacing:.02em;color:var(--stone-light);
+    margin-top:42px;padding-top:22px;border-top:1px solid var(--line-dark);max-width:480px;
+  }
+
+  /* ---------- section base ---------- */
+  section{padding:104px 0;}
+  .section-head{max-width:680px;margin-bottom:56px;}
+  .section-head h2{
+    font-family:var(--display);font-weight:500;
+    font-size:clamp(30px,4.4vw,44px);letter-spacing:.03em;color:var(--ink);
+  }
+  .section-head p{margin-top:18px;color:var(--stone);font-size:20px;}
+
+  /* ---------- heritage / timeline ---------- */
+  .heritage{background:var(--marble);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .heritage-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start;}
+  .heritage-prose p{color:#3a3d42;font-size:19.5px;}
+  .heritage-prose p:last-child{margin-bottom:0;}
+  .timeline{list-style:none;margin:0;padding:0;}
+  .timeline li{
+    position:relative;padding:0 0 30px 38px;border-left:1px solid var(--line);
+  }
+  .timeline li:last-child{padding-bottom:0;}
+  .timeline li::before{
+    content:"";position:absolute;left:-5px;top:6px;width:9px;height:9px;
+    background:var(--gild);border-radius:50%;
+  }
+  .timeline .year{
+    font-family:var(--ui);font-size:12.5px;font-weight:600;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--gild);display:block;margin-bottom:5px;
+  }
+  .timeline .t-body{font-size:18px;color:#3a3d42;line-height:1.5;}
+
+  /* ---------- services ---------- */
+  .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);}
+  .svc{
+    background:var(--limestone);padding:38px 34px;transition:background .25s;
+  }
+  .svc:hover{background:var(--marble);}
+  .svc .num{
+    font-family:var(--ui);font-size:12px;font-weight:600;letter-spacing:.16em;color:var(--gild);
+  }
+  .svc h3{
+    font-family:var(--display);font-size:23px;font-weight:500;letter-spacing:.02em;
+    margin:14px 0 12px;color:var(--ink);
+  }
+  .svc p{font-size:17.5px;color:var(--stone);line-height:1.55;margin:0;}
+
+  /* ---------- materials ---------- */
+  .materials{background:var(--granite);color:var(--limestone);}
+  .materials .section-head h2{color:var(--marble);}
+  .materials .section-head p{color:var(--stone-light);}
+  .mat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;}
+  .mat{border:1px solid var(--line-dark);border-radius:3px;overflow:hidden;background:var(--granite-2);}
+  .swatch{height:128px;}
+  .sw-granit{background:
+    radial-gradient(circle at 20% 30%,rgba(255,255,255,.18) 0 1px,transparent 1.5px),
+    radial-gradient(circle at 60% 70%,rgba(255,255,255,.12) 0 1px,transparent 1.5px),
+    radial-gradient(circle at 80% 20%,rgba(0,0,0,.4) 0 1.5px,transparent 2px),
+    radial-gradient(circle at 35% 80%,rgba(0,0,0,.35) 0 1.5px,transparent 2px),
+    linear-gradient(135deg,#5b5e63,#3c3f44);}
+  .sw-marmur{background:
+    linear-gradient(125deg,transparent 38%,rgba(255,255,255,.45) 40%,transparent 43%),
+    linear-gradient(100deg,transparent 60%,rgba(160,150,135,.5) 62%,transparent 66%),
+    linear-gradient(150deg,#eceae4,#d7d2c7);}
+  .sw-piaskowiec{background:
+    repeating-linear-gradient(0deg,rgba(120,95,60,.10) 0 6px,transparent 6px 13px),
+    linear-gradient(135deg,#c9aa7d,#b08f60);}
+  .sw-lastryko{background:
+    radial-gradient(circle at 25% 35%,#b9a98c 0 4px,transparent 5px),
+    radial-gradient(circle at 70% 60%,#8a8273 0 5px,transparent 6px),
+    radial-gradient(circle at 50% 80%,#cfc4ad 0 3px,transparent 4px),
+    radial-gradient(circle at 85% 25%,#9c9483 0 4px,transparent 5px),
+    #b3a991;}
+  .mat-label{padding:16px 18px;}
+  .mat-label .n{font-family:var(--display);font-size:18px;letter-spacing:.04em;color:var(--marble);}
+  .mat-label .d{font-family:var(--ui);font-size:13px;color:var(--stone-light);margin-top:4px;display:block;}
+
+  /* ---------- quote ---------- */
+  .quote{text-align:center;padding:120px 0;}
+  .quote blockquote{
+    margin:0 auto;max-width:780px;
+    font-family:var(--display);font-weight:400;font-style:normal;
+    font-size:clamp(28px,4.4vw,42px);line-height:1.3;letter-spacing:.02em;color:var(--ink);
+  }
+  .quote .attrib{font-family:var(--ui);font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--gild);margin-top:28px;}
+
+  /* ---------- contact ---------- */
+  .contact{background:var(--marble);border-top:1px solid var(--line);}
+  .contact-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:64px;align-items:start;}
+  .contact dl{margin:0;}
+  .contact .row{padding:22px 0;border-bottom:1px solid var(--line);}
+  .contact .row:first-child{padding-top:0;}
+  .contact dt{font-family:var(--ui);font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--gild);margin-bottom:7px;}
+  .contact dd{margin:0;font-size:20px;color:var(--ink);}
+  .contact dd a{text-decoration:none;border-bottom:1px solid transparent;transition:border-color .2s;}
+  .contact dd a:hover{border-color:var(--gild);}
+  .contact-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px;}
+  .map-card{
+    background:var(--granite);color:var(--limestone);border-radius:3px;padding:40px 34px;
+    display:flex;flex-direction:column;justify-content:space-between;min-height:340px;
+    background-image:
+      radial-gradient(circle at 80% 12%,rgba(191,160,99,.14),transparent 45%),
+      linear-gradient(160deg,#23272c,#1b1e22);
+  }
+  .map-card .pin{font-family:var(--ui);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gild-soft);}
+  .map-card h3{font-family:var(--display);font-size:27px;font-weight:500;letter-spacing:.03em;color:var(--marble);margin:14px 0 10px;}
+  .map-card p{color:var(--stone-light);font-size:17px;margin:0 0 26px;}
+
+  /* ---------- footer ---------- */
+  footer{background:var(--granite);color:var(--stone-light);padding:46px 0;}
+  .foot{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:center;}
+  .foot .fb{font-family:var(--display);font-size:18px;letter-spacing:.14em;color:var(--marble);}
+  .foot .fm{font-family:var(--ui);font-size:13px;letter-spacing:.02em;}
+
+  /* ---------- reveal ---------- */
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s ease;}
+  .reveal.in{opacity:1;transform:none;}
+
+  /* ---------- responsive ---------- */
+  @media(max-width:880px){
+    .heritage-grid,.contact-grid{grid-template-columns:1fr;gap:44px;}
+    .svc-grid{grid-template-columns:1fr 1fr;}
+    .mat-grid{grid-template-columns:1fr 1fr;}
+  }
+  @media(max-width:680px){
+    body{font-size:18px;}
+    .nav-links,.nav>.nav-cta{display:none;}
+    .burger{display:block;}
+    .nav-links.open{
+      display:flex;flex-direction:column;position:absolute;top:74px;left:0;right:0;
+      background:var(--limestone);border-bottom:1px solid var(--line);
+      padding:22px 28px;gap:20px;
+    }
+    .nav-links.open .nav-cta{display:inline-block;width:max-content;}
+    .hero-inner{padding:70px 0 80px;}
+    .hero-lede{font-size:20px;}
+    section{padding:74px 0;}
+    .quote{padding:84px 0;}
+    .svc-grid{grid-template-columns:1fr;}
+    .mat-grid{grid-template-columns:1fr 1fr;}
+  }
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    .reveal{opacity:1;transform:none;transition:none;}
+  }
+  :focus-visible{outline:2px solid var(--gild);outline-offset:3px;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top">KUBICKI<span>Zakład kamieniarski · od 1936</span></a>
+    <nav>
+      <ul class="nav-links" id="menu">
+        <li><a href="#historia">Historia</a></li>
+        <li><a href="#uslugi">Usługi</a></li>
+        <li><a href="#materialy">Materiały</a></li>
+        <li><a href="#kontakt">Kontakt</a></li>
+        <li><a class="nav-cta" href="tel:+48510281563">Zadzwoń</a></li>
+      </ul>
+    </nav>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" style="padding:0;">
+    <div class="wrap hero-inner">
+      <p class="eyebrow on-dark">Kamieniarstwo · Warszawa · Powązkowska</p>
+      <p class="hero-sub-name">Zakład kamieniarski</p>
+      <h1 class="inscription">KUBICKI</h1>
+      <p class="hero-lede">Nagrobki, renowacje i kamieniarstwo budowlane — wykonywane z szacunkiem do kamienia i do pamięci. Rodzinna pracownia z tradycją sięgającą XVIII wieku.</p>
+      <div class="hero-actions">
+        <a class="btn btn-gild" href="tel:+48510281563">Zadzwoń: 510 281 563</a>
+        <a class="btn btn-ghost" href="#uslugi">Zobacz, co robimy</a>
+      </div>
+      <p class="hero-locality">ul. Powązkowska 10, Warszawa — kilka kroków od Cmentarza Powązkowskiego. Pon–Pt 8:00–17:00, Sob 10:00–14:00.</p>
+    </div>
+  </section>
+
+  <!-- HERITAGE -->
+  <section class="heritage" id="historia">
+    <div class="wrap">
+      <div class="heritage-grid">
+        <div class="heritage-prose reveal">
+          <p class="eyebrow">Tradycja</p>
+          <h2 style="font-family:var(--display);font-weight:500;font-size:clamp(30px,4.4vw,44px);letter-spacing:.03em;margin-bottom:24px;">Kamień w naszej rodzinie od pokoleń</h2>
+          <p>Związek rodziny Kubickich z kamieniarstwem, rzeźbą i architekturą sięga XVIII wieku. Zapoczątkował go jeden z najznakomitszych członków rodu — Jakub Kubicki, nadworny architekt króla Stanisława Augusta Poniatowskiego.</p>
+          <p>Zaprojektował on m.in. Arkady Kubickiego przy Zamku Królewskim i brał udział w przebudowie Belwederu. Tę samą dbałość o kamień i detal przenosimy dziś na każdy nagrobek i każdą realizację budowlaną.</p>
+          <p>Pracownia przy ul. Powązkowskiej działa nieprzerwanie od 1936 roku. Pozostajemy jednym z nielicznych warszawskich zakładów z tak długim doświadczeniem w tym rzemiośle.</p>
+        </div>
+        <ol class="timeline reveal">
+          <li>
+            <span class="year">XVIII wiek</span>
+            <span class="t-body">Początki rodzinnej tradycji kamieniarskiej i architektonicznej w Warszawie.</span>
+          </li>
+          <li>
+            <span class="year">1807</span>
+            <span class="t-body">Jakub Kubicki zostaje architektem Warszawy — projektuje Arkady Kubickiego i współtworzy przebudowę Belwederu.</span>
+          </li>
+          <li>
+            <span class="year">1936</span>
+            <span class="t-body">Powstaje zakład kamieniarski przy ul. Powązkowskiej, gdzie pracujemy do dziś.</span>
+          </li>
+          <li>
+            <span class="year">Dziś</span>
+            <span class="t-body">Nagrobki, renowacje pomników i kamieniarstwo budowlane — z dbałością o każdy detal.</span>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="uslugi">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Usługi</p>
+        <h2>Co wykonujemy w pracowni</h2>
+        <p>Od projektu po montaż — kompleksowo, na indywidualne zamówienie.</p>
+      </div>
+      <div class="svc-grid reveal">
+        <div class="svc">
+          <span class="num">01</span>
+          <h3>Nagrobki</h3>
+          <p>Projektowanie i wykonanie nagrobków z granitu i marmuru — pojedynczych, podwójnych i rodzinnych.</p>
+        </div>
+        <div class="svc">
+          <span class="num">02</span>
+          <h3>Renowacja pomników</h3>
+          <p>Przywracanie dawnego wyglądu starszym i zabytkowym nagrobkom oraz posadzkom.</p>
+        </div>
+        <div class="svc">
+          <span class="num">03</span>
+          <h3>Kamieniarstwo budowlane</h3>
+          <p>Blaty, parapety, schody, kominki oraz rzeźby do wnętrz i ogrodów.</p>
+        </div>
+        <div class="svc">
+          <span class="num">04</span>
+          <h3>Wyroby z piaskowca</h3>
+          <p>Detale architektoniczne i elementy dekoracyjne kute w naturalnym piaskowcu.</p>
+        </div>
+        <div class="svc">
+          <span class="num">05</span>
+          <h3>Usługi pogrzebowe</h3>
+          <p>Kompleksowe wsparcie w trudnym czasie, prowadzone z należytą starannością.</p>
+        </div>
+        <div class="svc">
+          <span class="num">06</span>
+          <h3>Kwiaciarnia</h3>
+          <p>Kwiaty, wieńce i wiązanki dostępne na miejscu, przy pracowni.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MATERIALS -->
+  <section class="materials" id="materialy">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow on-dark">Materiały</p>
+        <h2>Kamień naturalny z charakterem</h2>
+        <p>Dobieramy materiał do projektu, miejsca i budżetu — trwały i piękny przez pokolenia.</p>
+      </div>
+      <div class="mat-grid reveal">
+        <div class="mat">
+          <div class="swatch sw-granit"></div>
+          <div class="mat-label"><span class="n">Granit</span><span class="d">Twardy, odporny, ponadczasowy</span></div>
+        </div>
+        <div class="mat">
+          <div class="swatch sw-marmur"></div>
+          <div class="mat-label"><span class="n">Marmur</span><span class="d">Szlachetny, o wyrazistych żyłach</span></div>
+        </div>
+        <div class="mat">
+          <div class="swatch sw-piaskowiec"></div>
+          <div class="mat-label"><span class="n">Piaskowiec</span><span class="d">Ciepły, idealny do detalu</span></div>
+        </div>
+        <div class="mat">
+          <div class="swatch sw-lastryko"></div>
+          <div class="mat-label"><span class="n">Lastryko</span><span class="d">Klasyka renowacji pomników</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUOTE -->
+  <section class="quote">
+    <div class="wrap reveal">
+      <blockquote>„My po prostu kochamy kamieniarstwo.”</blockquote>
+      <p class="attrib">Pracownia Kubicki</p>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="kontakt">
+    <div class="wrap">
+      <div class="contact-grid">
+        <div class="reveal">
+          <div class="section-head" style="margin-bottom:34px;">
+            <p class="eyebrow">Kontakt</p>
+            <h2>Zapraszamy do pracowni</h2>
+          </div>
+          <dl>
+            <div class="row">
+              <dt>Adres</dt>
+              <dd>ul. Powązkowska 10<br>01-797 Warszawa</dd>
+            </div>
+            <div class="row">
+              <dt>Telefon</dt>
+              <dd><a href="tel:+48228387325">22 838 73 25</a> · <a href="tel:+48510281563">510 281 563</a></dd>
+            </div>
+            <div class="row">
+              <dt>E-mail</dt>
+              <dd><a href="mailto:kubicki@kubicki.waw.pl">kubicki@kubicki.waw.pl</a></dd>
+            </div>
+            <div class="row">
+              <dt>Godziny otwarcia</dt>
+              <dd>Pon–Pt 8:00–17:00 · Sob 10:00–14:00</dd>
+            </div>
+          </dl>
+        </div>
+        <div class="map-card reveal">
+          <div>
+            <p class="pin">Lokalizacja</p>
+            <h3>Powązkowska 10</h3>
+            <p>Przy Cmentarzu Powązkowskim, dogodny dojazd i parking w okolicy.</p>
+          </div>
+          <div class="contact-actions">
+            <a class="btn btn-gild" href="tel:+48510281563">Zadzwoń</a>
+            <a class="btn btn-ghost" href="https://maps.google.com/?q=Powązkowska+10+Warszawa" target="_blank" rel="noopener">Wyznacz dojazd</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span class="fb">KUBICKI</span>
+    <span class="fm">© 2026 Zakład Kamieniarski Kubicki · ul. Powązkowska 10, Warszawa</span>
+  </div>
+</footer>
+
+<script>
+  // mobile menu
+  var burger=document.getElementById('burger');
+  var menu=document.getElementById('menu');
+  burger.addEventListener('click',function(){
+    var open=menu.classList.toggle('open');
+    burger.setAttribute('aria-expanded',open);
+  });
+  menu.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click',function(){menu.classList.remove('open');burger.setAttribute('aria-expanded',false);});
+  });
+
+  // scroll reveal
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);} });
+  },{threshold:.16});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+</script>
+</body>
+</html>
